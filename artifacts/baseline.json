@@ -1,0 +1,89 @@
+{
+  "summary": {
+    "dense": {
+      "recall@5": 0.8,
+      "recall@20": 0.9077,
+      "ndcg@10": 0.6311,
+      "mrr@10": 0.68,
+      "n": 65
+    },
+    "sparse": {
+      "recall@5": 0.8615,
+      "recall@20": 0.9077,
+      "ndcg@10": 0.6727,
+      "mrr@10": 0.7447,
+      "n": 65
+    },
+    "hybrid": {
+      "recall@5": 0.8769,
+      "recall@20": 0.9385,
+      "ndcg@10": 0.6729,
+      "mrr@10": 0.7333,
+      "n": 65
+    },
+    "hybrid_rerank": {
+      "recall@5": 0.9231,
+      "recall@20": 0.9538,
+      "ndcg@10": 0.7173,
+      "mrr@10": 0.8287,
+      "n": 65
+    }
+  },
+  "calibration": {
+    "primary": "rerank_top1_sigmoid",
+    "primary_tau": 0.9985,
+    "primary_tpr": 0.3231,
+    "signals": {
+      "rerank": {
+        "signal": "rerank_top1_sigmoid",
+        "tau": 0.9985,
+        "tau_ci95": [
+          0.9954,
+          0.9996
+        ],
+        "n_pos": 65,
+        "n_neg": 75,
+        "tpr_at_tau": 0.3231,
+        "pos_median": 0.9965,
+        "neg_median": 0.9143
+      },
+      "dense": {
+        "signal": "dense_top1_cosine",
+        "tau": 0.7667,
+        "tau_ci95": [
+          0.7512,
+          0.7916
+        ],
+        "n_pos": 65,
+        "n_neg": 75,
+        "tpr_at_tau": 0.3231,
+        "pos_median": 0.7475,
+        "neg_median": 0.6925
+      }
+    },
+    "n_negatives": 75,
+    "sample_warning": "负样本 < 100，95 分位分辨率不足；建议补到 110-130 条"
+  },
+  "misses": [
+    {
+      "qid": "q002",
+      "query": "怎么验证一个命名空间里的资源对另一个命名空间是隐藏的？",
+      "gold": "tasks/administer-cluster/namespaces#009"
+    },
+    {
+      "qid": "q014",
+      "query": "Kubernetes API 服务器的地址和端口用哪个参数指定？",
+      "gold": "reference/kubectl/generated/kubectl_options#004"
+    },
+    {
+      "qid": "q055",
+      "query": "怎么把 ConfigMap 里的某个键挂载成容器里指定文件名的文件？",
+      "gold": "concepts/storage/volumes#005"
+    },
+    {
+      "qid": "q059",
+      "query": "替换一个 Namespace 时，请求体里必须包含哪个字段？",
+      "gold": "reference/kubernetes-api/cluster-resources/namespace-v1#016"
+    }
+  ]
+}

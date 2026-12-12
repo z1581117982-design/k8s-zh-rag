@@ -1,0 +1,35 @@
+{
+  "primary": "rerank_top1_sigmoid",
+  "primary_tau": 0.9985,
+  "primary_tpr": 0.3231,
+  "signals": {
+    "rerank": {
+      "signal": "rerank_top1_sigmoid",
+      "tau": 0.9985,
+      "tau_ci95": [
+        0.9954,
+        0.9996
+      ],
+      "n_pos": 65,
+      "n_neg": 75,
+      "tpr_at_tau": 0.3231,
+      "pos_median": 0.9965,
+      "neg_median": 0.9143
+    },
+    "dense": {
+      "signal": "dense_top1_cosine",
+      "tau": 0.7667,
+      "tau_ci95": [
+        0.7512,
+        0.7916
+      ],
+      "n_pos": 65,
+      "n_neg": 75,
+      "tpr_at_tau": 0.3231,
+      "pos_median": 0.7475,
+      "neg_median": 0.6925
+    }
+  },
+  "n_negatives": 75,
+  "sample_warning": "负样本 < 100，95 分位分辨率不足；建议补到 110-130 条"
+}

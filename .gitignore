@@ -1,0 +1,31 @@
+# 语料源：不进仓库，用 clone 复现
+_tmp/
+
+# 派生数据：能用 make ingest chunk 重建，不进仓库
+data/01_raw/clean.jsonl
+data/02_chunks/
+data/03_index/
+
+# 外部数据集（T2Retrieval 语料 150MB + 向量 280MB）：用 bench/*.py 重新下载
+data/external/
+
+# 评测产物：报告进仓库，中间结果不进
+eval/runs/
+artifacts/*.png
+artifacts/_dry.json
+!artifacts/demo.gif
+
+# 环境
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+
+# 密钥：绝不入库
+apikey.txt
+
+# 依赖隔离目录与模型缓存（每个几百 MB）
+pylibs/
+pylibs_chroma/
+.cache/

@@ -1,0 +1,8 @@
+# P0/P1 只用标准库；下面这些是 P1.5 之后才需要
+sentence-transformers>=3.0        # bge-m3
+chromadb>=0.5                     # 向量库（持久化到 data/03_index）
+rank_bm25>=0.2.2                  # 稀疏检索，用于手写 RRF 融合
+fastapi>=0.110                    # P4 服务化
+uvicorn[standard]>=0.29
+openai>=1.30                      # DeepSeek 兼容 OpenAI 协议
+tqdm>=4.66
