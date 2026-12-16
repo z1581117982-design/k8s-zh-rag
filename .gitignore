@@ -29,3 +29,8 @@ apikey.txt
 pylibs/
 pylibs_chroma/
 .cache/
+
+# PDF 导出的中间产物
+docs/TECH_GUIDE.docx
+docs/_*.html
+.dsh-office-*/

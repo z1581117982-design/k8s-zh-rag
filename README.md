@@ -10,7 +10,7 @@
 录屏里依次是：提问、流式出答案、点引用跳到原文、问一个域外问题被拒答、右边看指标。
 完整版在 [artifacts/demo.mp4](artifacts/demo.mp4)。
 
-想弄懂每个环节在干什么，看 [docs/TECH_GUIDE.md](docs/TECH_GUIDE.md)——从「什么是 RAG」一路讲到数据清洗、切块、向量库、混合检索、重排、生成、评测、前端和桌面壳。
+想弄懂每个环节在干什么，看 [docs/TECH_GUIDE.md](docs/TECH_GUIDE.md)（或 [PDF 版](docs/TECH_GUIDE.pdf)）——从「什么是 RAG」一路讲到数据清洗、切块、向量库、混合检索、重排、生成、评测、前端和桌面壳。
 
 ## 跑起来
 
