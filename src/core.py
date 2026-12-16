@@ -28,9 +28,11 @@ from retrieve import HybridRetriever                         # noqa: E402
 
 DEFAULT_K = 6
 DEFAULT_MIN_DENSE = 0.35
+RERANK_POOL = 40          # 混合检索取前 40，再交给重排挑出最终的 k 条
 
 _state: dict = {
     "retriever": None,
+    "reranker": None,
     "lock": threading.Lock(),       # 串行化 GPU 推理
     "stage": "idle",
     "error": None,
@@ -64,6 +66,21 @@ def load(retriever_kwargs: dict | None = None) -> HybridRetriever:
         r.search("预热查询", k=1)
     except Exception as exc:                          # noqa: BLE001
         print(f"[core] 预热失败: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+    # 加载重排模型。评测里 hybrid+rerank 是最好的一组（R@5 0.9231），
+    # 之前服务里只接了 hybrid，和评测口径不一致——这里补上。
+    # 两个 fp16 模型各约 1.1G 权重，8G 卡能共存；万一显存不够就降级为不重排，
+    # 不能让整个服务起不来。
+    _state["stage"] = "loading_reranker"
+    try:
+        from rerank import Reranker
+        rr = Reranker()
+        rr.score("预热", ["预热"])
+        _state["reranker"] = rr
+    except Exception as exc:                          # noqa: BLE001
+        _state["reranker"] = None
+        print(f"[core] reranker 加载失败，降级为不重排：{type(exc).__name__}: {exc}",
+              file=sys.stderr)
 
     _state["stage"] = "ready"
     _state["loaded_at"] = time.strftime("%Y-%m-%dT%H:%M:%S")
@@ -170,7 +187,21 @@ def retrieve_only(query: str, k: int = DEFAULT_K, mode: str = "hybrid",
     import time as _t
     t0 = _t.time()
     r = get()
-    hits = r.search(query, k=k, mode=mode)
+    rr = _state.get("reranker")
+
+    # 先多召回一些，再交给重排收口；没有 reranker 时退化成原始的 k 条
+    pool = RERANK_POOL if rr is not None else k
+    hits = r.search(query, k=pool, mode=mode)
+    if rr is not None and hits:
+        try:
+            hits, _ = rr.rank(query, hits, top_n=k)
+        except Exception as exc:                      # noqa: BLE001
+            print(f"[core] 重排失败，用原始排序：{type(exc).__name__}: {exc}",
+                  file=sys.stderr)
+            hits = hits[:k]
+    else:
+        hits = hits[:k]
+
     top_dense = max((h["dense_sim"] or 0.0) for h in hits) if hits else 0.0
     out = {
         "query": query, "hits": hits, "top_dense": round(top_dense, 4),
